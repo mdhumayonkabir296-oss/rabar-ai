@@ -1,10 +1,14 @@
-# Rabar AI - Clean Build v3
-নতুন শুরু - কোনো duplicate নেই
+# Rabar AI Final - Guard + Brain
 
-## Deploy on Render
-1. এই ফোল্ডার zip করে GitHub এ upload করুন (repo name: rabar-ai)
-2. Render.com → New Web Service → Connect GitHub → rabar-ai
-3. Build: pip install -r requirements.txt
-4. Start: gunicorn app:app
+## কি আছে
+- Guard (IP block, rate limit, WhatsApp alert)
+- Chat API (/api/chat) - পাঠান বাটন এখন গরম
+- বাংলা UI
 
-Bangla voice ready. Sarvam / Qwen পরে যোগ করুন।
+## Render এ আপডেট
+1. GitHub এ rabar-ai repo তে সব ফাইল আপলোড করো
+2. Render Dashboard > rabar-ai > Settings
+   - Build Command: `npm install`
+   - Start Command: `node app.js`
+3. Environment > Add:
+   ADMIN_PASS=...

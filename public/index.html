@@ -5,32 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rabar AI</title>
 <style>
-body{font-family:system-ui;background:#0f172a;color:#fff;margin:0;display:flex;flex-direction:column;height:100vh}
-header{padding:16px;text-align:center;font-size:22px;font-weight:700;background:#1e293b}
-#chat{flex:1;overflow-y:auto;padding:16px}
-.msg{margin:8px 0;padding:10px 14px;border-radius:12px;max-width:80%}
-.user{background:#2563eb;margin-left:auto}
-.bot{background:#334155}
-#input{display:flex;padding:12px;background:#1e293b}
-input{flex:1;padding:12px;border:none;border-radius:8px;margin-right:8px}
-button{padding:12px 18px;background:#2563eb;color:#fff;border:none;border-radius:8px}
+body{margin:0;font-family:system-ui;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;height:100vh}
+header{padding:14px;text-align:center;background:#1e293b;font-weight:600}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:80%;padding:10px 14px;border-radius:12px}
+.user{align-self:flex-end;background:#3b82f6;color:white}
+.bot{align-self:flex-start;background:#1e293b}
+#inputBar{display:flex;padding:12px;background:#1e293b;gap:8px}
+#msg{flex:1;padding:10px;border:none;border-radius:8px;background:#0f172a;color:white}
+button{padding:10px 16px;border:none;border-radius:8px;background:#3b82f6;color:white;font-weight:600}
 </style>
 </head>
 <body>
 <header>Rabar AI</header>
 <div id="chat"></div>
-<div id="input">
-<input id="msg" placeholder="প্রশ্ন লিখুন...">
+<div id="inputBar">
+<input id="msg" placeholder="লিখুন..." />
 <button onclick="send()">পাঠান</button>
 </div>
 <script>
 async function send(){
- const m=document.getElementById('msg'); const txt=m.value; if(!txt)return;
- add(txt,'user'); m.value='';
- const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt})});
- const d=await r.json(); add(d.reply,'bot');
+ const i=document.getElementById('msg'),t=i.value.trim(); if(!t) return;
+ addMsg(t,'user'); i.value='';
+ const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});
+ const d=await r.json(); addMsg(d.reply||'দুঃখিত','bot');
 }
-function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;document.getElementById('chat').appendChild(d);document.getElementById('chat').scrollTop=1e9}
+function addMsg(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;document.getElementById('chat').appendChild(d);window.scrollTo(0,document.body.scrollHeight)}
+document.getElementById('msg').addEventListener('keypress',e=>{if(e.key==='Enter')send()});
+addMsg('হ্যালো! আমি Rabar AI, বাংলাদেশের বন্ধু। কী সাহায্য করতে পারি?','bot');
 </script>
 </body>
 </html>

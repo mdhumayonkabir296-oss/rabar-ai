@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabar AI</title>
+<style>
+body{font-family:system-ui;background:#0f0f1a;color:#fff;margin:0;padding:16px}
+.chat{max-width:600px;margin:auto}
+.msg{background:#1a1a2e;padding:12px;border-radius:12px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.grid img{width:100%;border-radius:16px;cursor:pointer;background:#7B2CBF;padding:8px}
+input{width:70%;padding:12px;border:none;border-radius:8px}
+button{width:25%;padding:12px;background:#7B2CBF;color:#fff;border:none;border-radius:8px;margin-left:4%}
+</style>
+</head>
+<body>
+<div class="chat">
+<h2>🎤 Rabar AI - বাংলাদেশের বন্ধু</h2>
+<div id="box"></div>
+<input id="t" placeholder="লিখুন...">
+<button onclick="send()">পাঠান</button>
+
+<div class="grid">
+<img src="/dashboard/dashboard_voice.png" onclick="sendText('ভয়েস')">
+<img src="/dashboard/dashboard_dashboard.png" onclick="sendText('ড্যাশবোর্ড')">
+<img src="/dashboard/dashboard_messenger.png" onclick="sendText('মেসেঞ্জার')">
+<img src="/dashboard/dashboard_call.png" onclick="sendText('কল')">
+<img src="/dashboard/dashboard_ai.png" onclick="sendText('AI')">
+<img src="/dashboard/dashboard_post.png" onclick="sendText('পোস্ট')">
+<img src="/dashboard/dashboard_market.png" onclick="sendText('মার্কেট')">
+<img src="/dashboard/dashboard_truth.png" onclick="sendText('ট্রুথ')">
+</div>
+</div>
+<script>
+async function send(){const v=document.getElementById('t').value;sendText(v)}
+async function sendText(v){if(!v)return;box.innerHTML+=`<div class=msg>আপনি: ${v}</div>`;document.getElementById('t').value='';const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:v})});const d=await r.json();box.innerHTML+=`<div class=msg>🤖 ${d.reply}</div>`}
+</script>
+</body>
+</html>

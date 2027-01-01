@@ -23,20 +23,20 @@ app.post('/api/chat-stream', async (req, res) => {
       return res.end();
     }
 
-    const stream = await ai.interactions.create({
+    const stream = await ai.models.generateContentStream({
       model: 'gemini-2.0-flash',
-      input: `তুমি Rabar AI, বাংলাদেশের বন্ধু। বাংলায় ছোট করে উত্তর দাও। প্রশ্ন: ${msg}`,
-      stream: true
+      contents: [{ role: 'user', parts: [{ text: `তুমি Rabar AI, বাংলাদেশের বন্ধু। ছোট করে বাংলায় উত্তর দাও। প্রশ্ন: ${msg}` }]}]
     });
 
-    for await (const ev of stream) {
-      const delta = ev?.data?.stepDelta?.delta?.text;
+    for await (const chunk of stream) {
+      const delta = chunk.text;
       if (delta) res.write(`data: ${JSON.stringify({text: delta})}\n\n`);
     }
     res.write(`data: ${JSON.stringify({done:true})}\n\n`);
     res.end();
-  } catch(e) {
-    res.write(`data: ${JSON.stringify({text:'দুঃখিত, সমস্যা'})}\n\n`);
+  } catch (e) {
+    console.error(e);
+    res.write(`data: ${JSON.stringify({text:'সার্ভার এরর: '+ e.message})}\n\n`);
     res.end();
   }
 });

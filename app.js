@@ -24,7 +24,7 @@ app.post('/api/chat-stream', async (req, res) => {
     }
 
     const stream = await ai.interactions.create({
-      model: 'gemini-helium',
+      model: 'gemini-2.0-flash',
       input: `তুমি Rabar AI, বাংলাদেশের বন্ধু। বাংলায় ছোট করে উত্তর দাও। প্রশ্ন: ${msg}`,
       stream: true
     });

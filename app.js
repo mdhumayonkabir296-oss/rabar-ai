@@ -17,7 +17,7 @@ app.post('/api/chat', async (req, res) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: `তুমি Rabar AI v3, বাংলাদেশের বন্ধু। বাংলা সংক্ষেপে, সুন্দর করে উত্তর দাও। প্রশ্ন: ${userMsg}` }]}]
+        contents: [{ parts: [{ text: 'তুমি Rabar AI v3, বাংলাদেশের বন্ধু। বাংলা ভাষায়, সুন্দর করে উত্তর দাও। প্রশ্ন: ${userMsg}' 
       })
     });
     const data = await response.json();
@@ -36,4 +36,4 @@ app.get('/api/post', (req,res)=> res.json({msg:'Auto-post ready'}));
 app.get('/api/market', (req,res)=> res.json({msg:'Market AI ready'}));
 app.get('/api/truth', (req,res)=> res.json({msg:'Truth Guard ON'}));
 
-app.listen(PORT, () => console.log('Rabar AI v3 with Gemini Live'));
+app.listen(PORT, () => console.log('Rabar AI  with Gemini Live'));

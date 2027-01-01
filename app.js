@@ -1,6 +1,6 @@
-const express = require('express');
-const cors = require('cors');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
+import express from 'express';
+import cors from 'cors';
+import { GoogleGenAI } from '@google/genai';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -9,27 +9,36 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' });
 
-app.post('/api/chat', async (req, res) => {
+app.post('/api/chat-stream', async (req, res) => {
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+
   try {
-    const userMsg = req.body.message || '';
+    const msg = req.body.message || '';
     if (!process.env.GEMINI_API_KEY) {
-      return res.json({ reply: 'API key নেই। Render এ GEMINI_API_KEY যোগ করো।' });
+      res.write(`data: ${JSON.stringify({text:'API key নেই'})}\n\n`);
+      return res.end();
     }
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
-    const prompt = `তুমি Rabar AI, বাংলাদেশের বন্ধু। সবসময় বাংলায় সহজ করে উত্তর দাও। ব্যবহারকারী: ${userMsg}`;
-    const result = await model.generateContent(prompt);
-    const reply = result.response.text();
-    res.json({ reply });
-  } catch (e) {
-    console.error(e);
-    res.json({ reply: 'দুঃখিত, একটু সমস্যা হয়েছে। আবার চেষ্টা করো।' });
+
+    const stream = await ai.interactions.create({
+      model: 'gemini-helium',
+      input: `তুমি Rabar AI, বাংলাদেশের বন্ধু। বাংলায় ছোট করে উত্তর দাও। প্রশ্ন: ${msg}`,
+      stream: true
+    });
+
+    for await (const ev of stream) {
+      const delta = ev?.data?.stepDelta?.delta?.text;
+      if (delta) res.write(`data: ${JSON.stringify({text: delta})}\n\n`);
+    }
+    res.write(`data: ${JSON.stringify({done:true})}\n\n`);
+    res.end();
+  } catch(e) {
+    res.write(`data: ${JSON.stringify({text:'দুঃখিত, সমস্যা'})}\n\n`);
+    res.end();
   }
 });
 
-app.get('/', (req, res) => {
-  res.sendFile(__dirname + '/public/index.html');
-});
-
-app.listen(PORT, () => console.log('Rabar AI running'));
+app.listen(PORT, () => console.log('Streaming ready'));

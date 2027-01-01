@@ -17,7 +17,7 @@ app.post('/api/chat', async (req, res) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: 'তুমি Rabar AI v3, বাংলাদেশের বন্ধু। বাংলা ভাষায়, সুন্দর করে উত্তর দাও। প্রশ্ন: ${userMsg}' 
+        contents: [{ parts: [{ text: 'তুমি Rabar AI , বাংলাদেশের বন্ধু। বাংলা ভাষায়, সুন্দর করে উত্তর দাও। প্রশ্ন: ${userMsg}' 
       })
     });
     const data = await response.json();

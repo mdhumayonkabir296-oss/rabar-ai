@@ -15,30 +15,22 @@ app.post('/api/chat-stream', async (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
-
   try {
     const msg = req.body.message || '';
-    if (!process.env.GEMINI_API_KEY) {
-      res.write(`data: ${JSON.stringify({text:'API key নেই'})}\n\n`);
-      return res.end();
-    }
-
     const stream = await ai.models.generateContentStream({
       model: 'gemini-2.0-flash',
-      contents: [{ role: 'user', parts: [{ text: `তুমি Rabar AI, বাংলাদেশের বন্ধু। ছোট করে বাংলায় উত্তর দাও। প্রশ্ন: ${msg}` }]}]
+      contents: [{ role: 'user', parts: [{ text: `তুমি Rabar AI, বাংলাদেশের বন্ধু। সবসময় বাংলায় ছোট উত্তর দাও। প্রশ্ন: ${msg}` }]}]
     });
-
     for await (const chunk of stream) {
-      const delta = chunk.text;
-      if (delta) res.write(`data: ${JSON.stringify({text: delta})}\n\n`);
+      if (chunk.text) res.write(`data: ${JSON.stringify({text: chunk.text})}\n\n`);
     }
     res.write(`data: ${JSON.stringify({done:true})}\n\n`);
     res.end();
   } catch (e) {
     console.error(e);
-    res.write(`data: ${JSON.stringify({text:'সার্ভার এরর: '+ e.message})}\n\n`);
+    res.write(`data: ${JSON.stringify({text:'এরর: '+e.message})}\n\n`);
     res.end();
   }
 });
 
-app.listen(PORT, () => console.log('Streaming ready'));
+app.listen(PORT, () => console.log('Rabar AI running'));

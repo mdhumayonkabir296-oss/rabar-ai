@@ -1,0 +1,16 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+from core_engine import process_text
+
+app = FastAPI(title="Rabar AI Brain v2")
+
+class Req(BaseModel):
+    text: str
+
+@app.post("/process")
+def process(req: Req):
+    return {"reply": process_text(req.text)}
+
+@app.get("/")
+def home():
+    return {"status": "Rabar Brain v2 ready - 2000 ton engine"}

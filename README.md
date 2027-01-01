@@ -1,14 +1,15 @@
-# Rabar AI Final - Guard + Brain
+# Rabar AI
+
+বাংলাদেশের বন্ধু — বাংলা ভাষায় কথা বলে, সাহায্য করে।
+
+**লাইভ:** https://rabar-ai-1.onrender.com
 
 ## কি আছে
-- Guard (IP block, rate limit, WhatsApp alert)
-- Chat API (/api/chat) - পাঠান বাটন এখন গরম
-- বাংলা UI
+- বাংলা চ্যাট UI
+- Google Gemini AI
+- Guard (IP block, rate limit)
+- Chat API (/api/chat)
 
 ## Render এ আপডেট
-1. GitHub এ rabar-ai repo তে সব ফাইল আপলোড করো
-2. Render Dashboard > rabar-ai > Settings
-   - Build Command: `npm install`
-   - Start Command: `node app.js`
-3. Environment > Add:
-   ADMIN_PASS=...
+1. GitHub এ push করো
+2. Render auto-deploy করবে

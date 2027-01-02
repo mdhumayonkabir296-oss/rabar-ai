@@ -6,7 +6,7 @@
 
 ## কি আছে
 - বাংলা চ্যাট UI
-- Google Gemini AI
+-   • Rabar Brain AI
 - Guard (IP block, rate limit)
 - Chat API (/api/chat)
 
